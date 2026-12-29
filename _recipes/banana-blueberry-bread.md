@@ -19,7 +19,7 @@ ingredients:
 3. Mash bananas into the butter.
 4. Mix in baking soda, salt, sugar, beaten egg, and vanilla.
 5. Mix in flour.
-6. Fold in blueberries.
+6. Fold in the blueberries, holding back a handful for the top.
 7. Line loaf pan with parchment paper or fig leaves. Pour batter into loaf pan.
-8. Scatter some blueberries on top of the loaf (because they tend to sink down).
+8. Scatter the handful of blueberries on top of the loaf (because they tend to sink down).
 9. Bake for 55 to 65 minutes.
