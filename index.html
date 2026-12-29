@@ -11,9 +11,5 @@ layout: default
 </section>
 <section class="page" id="menus">
   <h2>Menus</h2>
-  {% assign menus = site.menus | sort: 'date' | reverse %}
-  <ul class="menus">
-    {% for menu in menus limit: 3 %}{% include menu-entry.html menu=menu %}{% endfor %}
-  </ul>
-  {% if menus.size > 3 %}<p><a href="{{ '/menus/' | relative_url }}">All {{ menus.size }} menus</a></p>{% endif %}
+  {% include menu-list.html limit=3 %}
 </section>

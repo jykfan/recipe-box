@@ -37,7 +37,7 @@ recipes:
 An optional note about the day.
 ```
 
-Menus are listed by `date`, newest first. Each recipe page links back to the menus it appears on.
+Menus are listed by `date`, newest first. For a menu that isn't tied to a day, such as "Favorite repeats", write `undated: true` instead of a date; those come last. Each recipe page links back to the menus it appears on.
 
 ## Paintings
 

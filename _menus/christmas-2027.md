@@ -4,5 +4,4 @@ date: 2027-12-25
 recipes:
   - brussels-sprout-pomegranate-salad
   - potato-gratin
-  - banana-blueberry-bread
 ---

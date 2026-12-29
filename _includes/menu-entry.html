@@ -1,5 +1,5 @@
 <li>
-  <time datetime="{{ include.menu.date | date: '%Y-%m-%d' }}">{{ include.menu.date | date: '%B %-d, %Y' }}</time>
+  {% unless include.menu.undated %}<time datetime="{{ include.menu.date | date: '%Y-%m-%d' }}">{{ include.menu.date | date: '%B %-d, %Y' }}</time>{% endunless %}
   <h3><a href="{{ include.menu.url | relative_url }}">{{ include.menu.title | escape }}</a></h3>
   <ul>
     {% for name in include.menu.recipes %}

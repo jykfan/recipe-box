@@ -4,7 +4,7 @@ layout: default
 <article>
   <div class="field heading">
     <h1>{{ page.title | escape }}</h1>
-    <p class="facts"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%A, %B %-d, %Y' }}</time></p>
+    {% unless page.undated %}<p class="facts"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%A, %B %-d, %Y' }}</time></p>{% endunless %}
   </div>
   <div class="page">
     {% if content != '' %}<div class="note">{{ content }}</div>{% endif %}
