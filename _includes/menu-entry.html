@@ -1,0 +1,10 @@
+<li>
+  <time datetime="{{ include.menu.date | date: '%Y-%m-%d' }}">{{ include.menu.date | date: '%B %-d, %Y' }}</time>
+  <h3><a href="{{ include.menu.url | relative_url }}">{{ include.menu.title | escape }}</a></h3>
+  <ul>
+    {% for name in include.menu.recipes %}
+    {% assign recipe = site.recipes | where: 'slug', name | first %}
+    <li>{% if recipe %}<a href="{{ recipe.url | relative_url }}">{{ recipe.title | escape }}</a>{% else %}{{ name | escape }}{% endif %}</li>
+    {% endfor %}
+  </ul>
+</li>

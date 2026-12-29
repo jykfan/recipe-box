@@ -1,0 +1,30 @@
+{%- assign recipes = site.recipes | sort_natural: 'title' -%}
+{%- assign alphabet = 'A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z' | split: ',' -%}
+{%- assign colors = 'tomato,leaf,sea,sun,rose,fig' | split: ',' -%}
+{%- assign used = '' -%}
+{%- for recipe in recipes -%}{%- assign first = recipe.title | slice: 0 | upcase -%}{%- assign used = used | append: first -%}{%- endfor -%}
+<nav class="alphabet" aria-label="Jump to a letter">
+  {% for letter in alphabet %}{% if used contains letter %}<a href="#letter-{{ letter }}">{{ letter }}</a>{% else %}<span aria-hidden="true">{{ letter }}</span>{% endif %}
+  {% endfor %}
+</nav>
+<div class="index">
+{%- assign current = '' -%}
+{%- assign group = 0 -%}
+{%- for recipe in recipes -%}
+  {%- assign first = recipe.title | slice: 0 | upcase -%}
+  {%- if first != current -%}
+    {%- unless forloop.first %}</ul></section>{% endunless -%}
+    {%- assign pick = group | modulo: 6 -%}
+    {%- assign group = group | plus: 1 -%}
+    {%- assign current = first %}
+  <section id="letter-{{ first }}">
+    <h3 style="--paint: url('{{ '/assets/art/swatch-' | append: colors[pick] | append: '.webp' | relative_url }}')">{{ first }}</h3>
+    <ul>
+  {%- endif %}
+      <li><a href="{{ recipe.url | relative_url }}">
+        {% if recipe.painting %}<img src="{{ '/assets/art/' | append: recipe.painting | append: '-small.webp' | relative_url }}" alt="" loading="lazy">{% endif %}
+        <span>{{ recipe.title | escape }}</span>
+      </a></li>
+  {%- if forloop.last %}</ul></section>{% endif -%}
+{%- endfor %}
+</div>

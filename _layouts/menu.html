@@ -1,0 +1,25 @@
+---
+layout: default
+---
+<article>
+  <div class="field heading">
+    <h1>{{ page.title | escape }}</h1>
+    <p class="facts"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%A, %B %-d, %Y' }}</time></p>
+  </div>
+  <div class="page">
+    {% if content != '' %}<div class="note">{{ content }}</div>{% endif %}
+    <ul class="courses">
+      {% for name in page.recipes %}
+      {% assign recipe = site.recipes | where: 'slug', name | first %}
+      <li>
+        {% if recipe %}
+        <a href="{{ recipe.url | relative_url }}">
+          {% if recipe.painting %}<img src="{{ '/assets/art/' | append: recipe.painting | append: '.webp' | relative_url }}" alt="">{% endif %}
+          <span>{{ recipe.title | escape }}</span>
+        </a>
+        {% else %}<span>{{ name | escape }}</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</article>

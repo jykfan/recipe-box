@@ -1,0 +1,14 @@
+---
+layout: default
+title: Menus
+permalink: /menus/
+---
+<div class="field heading">
+  <h1>Menus</h1>
+</div>
+<div class="page">
+  {% assign menus = site.menus | sort: 'date' | reverse %}
+  <ul class="menus">
+    {% for menu in menus %}{% include menu-entry.html menu=menu %}{% endfor %}
+  </ul>
+</div>

@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{%- assign method = content | strip -%}
+<article>
+  <div class="field dish">
+    <div class="dish-words">
+      <h1>{{ page.title | escape }}</h1>
+      {% if page.serves or page.time %}
+      <p class="facts">
+        {% if page.serves %}<span>Serves {{ page.serves }}</span>{% endif %}
+        {% if page.time %}<span>{{ page.time }}</span>{% endif %}
+      </p>
+      {% endif %}
+    </div>
+    {% if page.painting %}<img class="dish-art" src="{{ '/assets/art/' | append: page.painting | append: '.webp' | relative_url }}" alt="Painting of {{ page.title | downcase | escape }}">{% endif %}
+  </div>
+
+  <div class="page card">
+    {% if method == '' and page.ingredients.size == 0 %}<p class="waiting">This recipe hasn’t been written down yet.</p>{% endif %}
+    <section class="ingredients">
+      <h2>Ingredients</h2>
+      <ul{% if page.ingredients.size == 0 %} class="blank" aria-hidden="true"{% endif %}>
+        {% for item in page.ingredients %}<li>{{ item }}</li>{% else %}<li></li><li></li><li></li><li></li><li></li><li></li>{% endfor %}
+      </ul>
+    </section>
+    <section class="method">
+      <h2>Method</h2>
+      {% if method == '' %}<ul class="blank" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li></ul>{% else %}{{ content }}{% endif %}
+    </section>
+  </div>
+
+  {% assign menus = site.menus | sort: 'date' | reverse %}
+  {% capture seen %}{% for menu in menus %}{% if menu.recipes contains page.slug %}<li><a href="{{ menu.url | relative_url }}">{{ menu.title | escape }}</a></li>{% endif %}{% endfor %}{% endcapture %}
+  {% assign seen = seen | strip %}
+  {% if seen != '' %}
+  <section class="page appears">
+    <h2>On the menu for</h2>
+    <ul>{{ seen }}</ul>
+  </section>
+  {% endif %}
+</article>

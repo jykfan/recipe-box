@@ -1,0 +1,25 @@
+title: Favorite Recipes
+description: An archive of favorite recipes, and the menus they were cooked for.
+lang: en
+url: "https://jykfan.github.io"
+baseurl: "/vibe-yellow"
+
+# Menus are often planned ahead, so dates in the future must still be published.
+future: true
+timezone: America/Los_Angeles
+
+collections:
+  recipes:
+    output: true
+    permalink: /recipes/:name/
+  menus:
+    output: true
+    permalink: /menus/:name/
+
+defaults:
+  - scope: { path: "", type: recipes }
+    values: { layout: recipe }
+  - scope: { path: "", type: menus }
+    values: { layout: menu }
+
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

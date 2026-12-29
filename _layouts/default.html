@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta name="theme-color" content="#ffd02e">
+  <link rel="icon" type="image/webp" href="{{ '/assets/art/swatch-sun.webp' | relative_url }}">
+  <link rel="preload" href="{{ '/assets/fonts/homemade-apple.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body{% if page.url == '/' %} class="home"{% endif %}>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
+    <nav aria-label="Main">
+      <a href="{{ '/#recipes' | relative_url }}">Recipes</a>
+      <a href="{{ '/menus/' | relative_url }}"{% if page.url == '/menus/' %} aria-current="page"{% endif %}>Menus</a>
+    </nav>
+  </header>
+  <main id="main">
+{{ content }}
+  </main>
+  <footer><img src="{{ '/assets/art/olive-branch-small.webp' | relative_url }}" alt="" width="400" height="151" loading="lazy"></footer>
+</body>
+</html>
