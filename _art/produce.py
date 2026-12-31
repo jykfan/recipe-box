@@ -441,6 +441,44 @@ def cranberry_upside_down_cake():
     return p
 
 
+def recipe_box():
+    p = Painting(1000, 1000, 24)
+    # lid, standing open behind the cards
+    p.shape([(165, 330), (835, 330), (862, 600), (138, 600)], ["#a93a63", "#cf5f86", "#e88aa8"], flow=0, size=110)
+    # cards, back to front: left x, top y, tilt, tab x, tab colour
+    for x, y, tilt, tab, c in ((215, 120, -4, .08, "#7fb54c"), (240, 165, 3, .68, "#5b9cdc"),
+                               (195, 225, -2, .38, "#ee5a38"), (212, 300, 1, .06, "#b48acb")):
+        r = math.radians(tilt)
+        t = lambda u, v: (x + u * math.cos(r) - v * math.sin(r), y + u * math.sin(r) + v * math.cos(r))
+        p.shape([t(-7, -7), t(577, -7), t(577, 400), t(-7, 400)], ["#8f9cc4"], flow=0, size=80, wobble=.6)
+        a = 570 * tab
+        p.shape([t(a, 6), t(a + 14, -48), t(a + 132, -48), t(a + 146, 6)], [c], flow=0, size=46, wobble=.6)
+        p.shape([t(0, 0), t(570, 0), t(570, 400), t(0, 400)], ["#f3ead2", "#fffaf0", "#ffffff"], flow=0, size=100, wobble=.6)
+        p.line([t(24, 56), t(546, 56)], 6, "#ee5a38", curve=False, taper=False)
+        for k in range(1, 5):
+            p.line([t(24, 56 + 44 * k), t(546, 56 + 44 * k)], 4, "#9dbce6", curve=False, taper=False)
+        # a title in ink, and a line or two of handwriting
+        for x0, x1, base, h in ((40, 280, 42, 15), (40, 360, 92, 9), (40, 300, 136, 9)):
+            n = int((x1 - x0) / 9)
+            p.line([t(x0 + 9 * i, base - (h if i % 2 else 0) * p.r.uniform(.5, 1.5)) for i in range(n)], 5, "#22307a")
+    tomato_at(p, 690, 420, 62)
+    # box front, with a worn top edge and a paper label
+    p.shape([(118, 520), (882, 520), (862, 930), (138, 930)], ["#c2456f", "#ea7f9f", "#f7a5bb", "#ffd0db"], flow=0, size=170)
+    p.line([(122, 530), (500, 524), (880, 530)], 22, "#ffdbe4", taper=False)
+    p.line([(142, 915), (500, 921), (858, 915)], 16, "#a93a63", taper=False)
+    p.shape(smooth([(315, 640), (500, 622), (685, 640), (704, 735), (685, 828), (500, 846), (315, 828), (296, 735)]),
+            ["#efe0b8", "#fffaf0"], flow=0, size=90)
+    lemon_at(p, 500, 742, 66, -12)
+    p.leaf(440, 730, 200, 105, 46, LEAF)
+    p.leaf(560, 725, -22, 105, 46, LEAF)
+    for x, y in ((212, 640), (212, 820), (788, 640), (788, 820)):
+        for a in range(0, 360, 60):
+            b = math.radians(a)
+            p.stroke(x + 24 * math.cos(b), y + 24 * math.sin(b), 35, 19, a, "#fffaf0", .95)
+        p.stroke(x, y, 22, 20, 0, "#ffd02e")
+    return p
+
+
 def swatch(color, seed, w=520, h=300, n=5):
     """A few loose brush pulls, used behind letters and buttons."""
     p = Painting(w, h, seed)

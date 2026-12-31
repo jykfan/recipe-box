@@ -17,7 +17,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets" / "art"
 DISHES = ["banana_blueberry_bread", "potato_gratin", "brussels_sprout_pomegranate_salad",
           "cranberry_upside_down_cake"]
 SPRITES = ["lemons", "tomatoes", "artichoke", "pomegranate", "figs", "olive_branch", "carrots",
-           "sardine", "radishes", "oil", "eggplant"]
+           "sardine", "oil", "eggplant", "recipe_box"]
 SWATCHES = {"tomato": "#ee5a38", "leaf": "#7fb54c", "sea": "#5b9cdc", "sun": "#ffd02e", "rose": "#f58aa6", "fig": "#b48acb"}
 
 
@@ -46,14 +46,21 @@ def one(name):
         w.save(OUT / f"{name.replace('_', '-')}.webp", quality=84, method=5)
         w.thumbnail((400, 400), Image.LANCZOS)
         w.save(OUT / f"{name.replace('_', '-')}-small.webp", quality=84, method=5)
+    if name == "recipe_box":
+        for size, field in ((64, None), (180, (255, 208, 46, 255))):  # browser tab, phone home screen
+            icon = Image.new("RGBA", (size, size), field or (0, 0, 0, 0))
+            box = im.copy()
+            box.thumbnail((round(size * (.8 if field else 1)),) * 2, Image.LANCZOS)
+            icon.alpha_composite(box, ((size - box.width) // 2, (size - box.height) // 2))
+            icon.save(OUT / f"icon-{size}.png")
     return name, im
 
 
 # still life along the foot of the yellow field: name, centre x, height, foot y, tilt
-FRIEZE = [("eggplant", 110, 470, 640, -8), ("oil", 1010, 640, 640, 0), ("carrots", 370, 560, 655, 14),
-          ("artichoke", 705, 510, 650, 0), ("radishes", 1590, 480, 655, 4), ("pomegranate", 1290, 390, 650, 0),
-          ("lemons", 580, 310, 675, 0), ("figs", 1860, 350, 655, 0), ("tomatoes", 2250, 320, 660, 0),
-          ("sardine", 1010, 175, 690, -3)]
+FRIEZE = [("eggplant", 110, 470, 640, -8), ("oil", 1010, 560, 640, 0), ("carrots", 370, 560, 655, 14),
+          ("artichoke", 705, 510, 650, 0), ("recipe_box", 1275, 470, 652, 2), ("pomegranate", 1640, 360, 655, 0),
+          ("lemons", 580, 310, 675, 0), ("figs", 1945, 340, 655, 0), ("tomatoes", 2290, 310, 660, 0),
+          ("sardine", 965, 170, 690, -3)]
 
 
 def frieze(ims):

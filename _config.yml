@@ -1,8 +1,8 @@
-title: Favorite Recipes
-description: An archive of favorite recipes, and the menus they were cooked for.
+title: Recipe Box
+description: A box of favorite recipes, and the menus they were cooked for.
 lang: en
 url: "https://jykfan.github.io"
-baseurl: "/vibe-yellow"
+baseurl: "/recipe-box"   # must match the repository name on GitHub
 
 # Menus are often planned ahead, so dates in the future must still be published.
 future: true

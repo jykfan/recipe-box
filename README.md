@@ -1,6 +1,6 @@
-# Favorite Recipes
+# Recipe Box
 
-A hand-painted archive of recipes and the menus they were cooked for, built with Jekyll and served by GitHub Pages.
+A hand-painted box of recipes and the menus they were cooked for, built with Jekyll and served by GitHub Pages.
 
 ## Add or fill in a recipe
 
