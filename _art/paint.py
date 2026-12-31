@@ -14,7 +14,8 @@ import produce
 from brush import Painting
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "art"
-DISHES = ["banana_blueberry_bread", "potato_gratin", "brussels_sprout_pomegranate_salad"]
+DISHES = ["banana_blueberry_bread", "potato_gratin", "brussels_sprout_pomegranate_salad",
+          "cranberry_upside_down_cake"]
 SPRITES = ["lemons", "tomatoes", "artichoke", "pomegranate", "figs", "olive_branch", "carrots",
            "sardine", "radishes", "oil", "eggplant"]
 SWATCHES = {"tomato": "#ee5a38", "leaf": "#7fb54c", "sea": "#5b9cdc", "sun": "#ffd02e", "rose": "#f58aa6", "fig": "#b48acb"}

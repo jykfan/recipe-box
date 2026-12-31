@@ -20,6 +20,15 @@ ingredients:
 2. Second step.
 ```
 
+To credit a recipe, add `source: Alice Waters`. To split the ingredients into parts, group them:
+
+```yaml
+ingredients:
+  - group: For the topping
+    items:
+      - 4 tablespoons unsalted butter
+```
+
 It joins the A to Z index automatically. Until it has ingredients or a method, its page shows a blank recipe card.
 
 ## Add a menu

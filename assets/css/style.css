@@ -40,6 +40,7 @@ header nav a:not(:hover, [aria-current]) { text-decoration-color: transparent; }
 .field { position: relative; background: var(--sun); padding: 1.5rem var(--gutter) 1rem; margin-bottom: clamp(5rem, 10vw, 9rem); }
 .field::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 2px); height: clamp(70px, 8.33vw, 160px); background: url("../art/field-edge.webp") top center / auto 100% repeat-x; pointer-events: none; }
 .field > * { position: relative; z-index: 1; }
+.source { font-size: 1.6rem; margin-bottom: .3rem; }
 .facts { display: flex; flex-wrap: wrap; gap: .2rem 1.6rem; font-size: 1.45rem; }
 
 .cover { padding: 0 0 1px; overflow-x: clip; }
@@ -80,10 +81,15 @@ header nav a:not(:hover, [aria-current]) { text-decoration-color: transparent; }
 .card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 1rem 4rem; }
 .waiting { grid-column: 1 / -1; font-size: 1.5rem; margin-bottom: 1.5rem; }
 .ingredients li { padding: .5rem 0; border-bottom: 2px solid var(--rule); line-height: 1.35; }
+.ingredients .group { padding: 0 0 1.6rem; border: 0; }
+.ingredients h3 { font-size: 1.5rem; color: var(--tomato); }
 .blank li { height: 3rem; border-bottom: 2px solid var(--rule); }
 .method ol { list-style: none; counter-reset: step; margin: 0; padding: 0; }
 .method ol > li { counter-increment: step; position: relative; padding: .5rem 0 .9rem 3rem; max-width: 40rem; }
 .method ol > li::before { content: counter(step); position: absolute; left: 0; top: .1rem; font: 1.6rem/1.6 var(--pen); color: var(--tomato); }
+.method ol ol { margin-top: .4rem; }
+.method ol ol > li { padding: .3rem 0 .6rem 2.2rem; }
+.method ol ol > li::before { content: counter(step, lower-alpha); font: inherit; top: .3rem; }
 .method p { max-width: 40rem; margin-bottom: 1rem; }
 .appears ul { display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
 

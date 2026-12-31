@@ -6,6 +6,7 @@ layout: default
   <div class="field dish">
     <div class="dish-words">
       <h1>{{ page.title | escape }}</h1>
+      {% if page.source %}<p class="source">from {{ page.source | escape }}</p>{% endif %}
       {% if page.serves or page.time %}
       <p class="facts">
         {% if page.serves %}<span>Serves {{ page.serves }}</span>{% endif %}
@@ -21,7 +22,7 @@ layout: default
     <section class="ingredients">
       <h2>Ingredients</h2>
       <ul{% if page.ingredients.size == 0 %} class="blank" aria-hidden="true"{% endif %}>
-        {% for item in page.ingredients %}<li>{{ item }}</li>{% else %}<li></li><li></li><li></li><li></li><li></li><li></li>{% endfor %}
+        {% for item in page.ingredients %}{% if item.group %}<li class="group"><h3>{{ item.group }}</h3><ul>{% for i in item.items %}<li>{{ i }}</li>{% endfor %}</ul></li>{% else %}<li>{{ item }}</li>{% endif %}{% else %}<li></li><li></li><li></li><li></li><li></li><li></li>{% endfor %}
       </ul>
     </section>
     <section class="method">

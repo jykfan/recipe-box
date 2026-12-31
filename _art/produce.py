@@ -390,6 +390,57 @@ def brussels_sprout_pomegranate_salad():
     return p
 
 
+def cranberry(p, x, y, r):
+    p.shape(ellipse(x, y, r, r * .9, p.r.uniform(-30, 30)), ["#6d0a26", "#b3142f", "#e0333f", "#f56a5e"], size=r, n=12, wobble=.5)
+    p.stroke(x - r * .3, y - r * .36, r * .62, r * .26, -30, "#ffd9d2", .92)
+
+
+def cranberry_upside_down_cake():
+    p = Painting(1500, 1100, 23)
+    # cake stand
+    p.shape(smooth([(640, 800), (860, 800), (835, 910), (960, 1010), (900, 1050), (600, 1050), (540, 1010), (665, 910)]),
+            ["#1f6f6a", "#3fa196", "#86cfc0"], flow=90, size=90, light=(-1, -.2))
+    p.shape(ellipse(750, 775, 640, 120), ["#1f6f6a", "#3fa196"], size=120, flow=0)
+    p.shape(ellipse(750, 750, 640, 118), ["#4fb0a3", "#86cfc0", "#c4ebdd"], size=120, flow=0)
+    for a in np.linspace(12, 168, 15):
+        b = math.radians(a)
+        p.stroke(750 + 606 * math.cos(b), 762 + 112 * math.sin(b), 38, 24, 0, "#fff8dc", .95)
+    # cake: side, then the caramel and berries that were the bottom of the pan
+    p.shape(smooth([(262, 420), (500, 470), (750, 485), (1000, 470), (1238, 420), (1225, 690), (1130, 770), (940, 815),
+                    (750, 825), (560, 815), (370, 770), (275, 690)]),
+            ["#c27a26", "#e5a640", "#f8cd74", "#fde6a8"], flow=lambda x, y: (750 - x) * .05, size=110, light=(-1, .1))
+    for _ in range(90):
+        x = p.r.uniform(300, 1200)
+        p.stroke(x, p.r.uniform(590, 770) - abs(x - 750) * .1, 22, 10, p.r.uniform(-30, 30), "#c98a35", .55)
+    for x, l in ((300, 120), (385, 190), (480, 130), (590, 215), (700, 150), (810, 195), (915, 125), (1020, 205), (1120, 140), (1200, 165)):
+        y = 440 + 100 * math.sqrt(max(0, 1 - ((x - 750) / 495) ** 2))
+        p.shape(smooth([(x - 52, y - 45), (x + 52, y - 45), (x + 25, y + l * .4), (x + 19, y + l * .85), (x, y + l),
+                        (x - 19, y + l * .85), (x - 25, y + l * .4)]), ["#7d0f22", "#b0202c", "#d84a35"], flow=90, size=46)
+        p.stroke(x - 8, y + l * .62, 46, 11, 90, "#ffb79a", .8)
+    p.shape(ellipse(750, 405, 495, 172), ["#7d0f22", "#a81a2b", "#cf3d31"], size=100)
+    spots = []
+    for _ in range(6000):
+        u, v = p.r.uniform(-1, 1, 2)
+        q = (750 + 462 * u, 392 + 150 * v)
+        if u * u + v * v < 1 and all(math.hypot(q[0] - z[0], (q[1] - z[1]) * 1.45) > 57 for z in spots):
+            spots.append(q)
+    for x, y in sorted(spots, key=lambda q: q[1]):
+        cranberry(p, x, y, p.r.uniform(32, 38))
+    # half an orange and a few berries on the table
+    p.shape(ellipse(1255, 935, 138, 132), ["#d9650c", "#f58a1c", "#ffb03a"], size=60)
+    p.shape(ellipse(1247, 930, 118, 113), ["#fff0c4", "#fffaf0"], size=50)
+    for k in range(9):
+        a = math.radians(k * 40 + 8)
+        t = lambda r, d: (1247 + r * math.cos(a + d), 930 + r * .96 * math.sin(a + d))
+        p.shape(smooth([t(18, 0), t(76, -.27), t(102, -.2), t(105, 0), t(102, .2), t(76, .27)]),
+                ["#f07a14", "#ffa22e", "#ffc562"], flow="radial", size=34, wobble=.4)
+    p.leaf(255, 985, -150, 150, 62, LEAF)
+    p.leaf(290, 975, -65, 135, 56, LEAF)
+    for x, y in ((235, 1000), (315, 1015), (400, 990), (1080, 1030)):
+        cranberry(p, x, y, 40)
+    return p
+
+
 def swatch(color, seed, w=520, h=300, n=5):
     """A few loose brush pulls, used behind letters and buttons."""
     p = Painting(w, h, seed)
